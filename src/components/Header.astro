@@ -5,13 +5,14 @@ const navItems = [
   { label: 'Inicio', href: '/' },
   { label: 'Productos', href: '/seguros' },
   { label: 'Nosotros', href: '/nosotros' },
+  { label: 'Siniestros', href: '/asistencia' },
   { label: 'Contacto', href: '/contacto' },
 ].map((item) => ({
   ...item,
   active: item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href),
 }));
 
-const phone = 'xxx xxx xxxx'; // TODO: confirmar número real de atención con Sebastián/Camilo
+const phone = 'xxx xxx xxxx'; // TODO: confirmar número real de atención con Sebastián o Camilo
 ---
 
 <header class="site-header">

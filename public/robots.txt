@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: cambiar el dominio por el real cuando esté definido
+Sitemap: https://preversimmonds.co/sitemap-index.xml

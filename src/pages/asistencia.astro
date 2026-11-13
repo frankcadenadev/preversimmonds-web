@@ -1,0 +1,403 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import PageHero from '../components/PageHero.astro';
+import AdvisorCTA from '../components/AdvisorCTA.astro';
+import Footer from '../components/Footer.astro';
+import { buildWhatsAppUrl, phone } from '../data/contacto';
+
+const phoneHref = `tel:${phone.replace(/\D/g, '')}`;
+
+// Mensaje prellenado: el cliente solo completa los datos y envía.
+const whatsappUrl = buildWhatsAppUrl([
+  'Hola, necesito reportar un siniestro.',
+  '',
+  'Nombre:',
+  'Tipo de seguro / número de póliza:',
+  'Qué pasó (breve):',
+]);
+
+const steps = [
+  {
+    title: 'Ponte a salvo',
+    description:
+      'Lo primero es la seguridad de las personas. Si hay heridos o riesgo, llama a emergencias antes que a nadie.',
+  },
+  {
+    title: 'Avísanos de inmediato',
+    description:
+      'Llámanos o escríbenos por WhatsApp. Un asesor te indica qué hacer según tu póliza y te acompaña en el trámite.',
+  },
+  {
+    title: 'Reúne la información',
+    description:
+      'Toma fotos o video de lo ocurrido y ten a la mano los datos de tu póliza. Mientras más claro el reporte, más ágil el proceso.',
+  },
+  {
+    title: 'Nosotros hacemos el seguimiento',
+    description:
+      'Te ayudamos a presentar el reclamo ante la aseguradora y a seguir su avance hasta que tenga respuesta.',
+  },
+];
+
+const checklist = [
+  'Nombre completo y documento de identidad del asegurado',
+  'Número de póliza o tipo de seguro contratado',
+  'Fecha, hora y lugar de lo ocurrido',
+  'Descripción breve de qué pasó',
+  'Fotos o videos del daño, si los tienes',
+  'Datos de otras personas o vehículos involucrados, si aplica',
+  'Informe de la autoridad, cuando el caso lo requiera',
+];
+
+const reminders = [
+  'Avisa lo antes posible: las pólizas suelen tener plazos para reportar un siniestro.',
+  'No admitas responsabilidad ni firmes acuerdos con terceros sin hablar antes con un asesor.',
+  'Conserva todas las evidencias y no repares ni deseches nada sin autorización de la aseguradora.',
+  'Si tu póliza incluye una línea de asistencia propia, como asistencia en carretera, úsala de inmediato y luego avísanos.',
+];
+---
+
+<Layout
+  title="Asistencia y Siniestros · Prever Seguros"
+  description="¿Tuviste un siniestro? Llama o escríbenos por WhatsApp y un asesor de Prever Seguros te acompaña en todo el proceso."
+>
+  <Header />
+
+  <PageHero
+    eyebrow="Asistencia y siniestros"
+    title="¿Tuviste un siniestro? Estamos contigo"
+    subtitle="Cuéntanos qué pasó y te acompañamos con la aseguradora en cada paso del proceso."
+  />
+
+  <section class="contact-options">
+    <div class="container">
+      <div class="emergency-note" role="note">
+        <strong>¿Hay personas heridas o riesgo para la vida?</strong>
+        Llama primero a la Línea de Emergencias <strong>123</strong>. Después comunícate con nosotros.
+      </div>
+
+      <h2>¿Cómo prefieres contactarnos?</h2>
+
+      <div class="options-grid">
+        <a href={phoneHref} class="option-card option-call">
+          <span class="option-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" fill="currentColor" />
+            </svg>
+          </span>
+          <h3>Llámanos</h3>
+          <p>Habla directamente con un asesor. Es lo más rápido si necesitas orientación inmediata.</p>
+          <span class="option-action">{phone}</span>
+        </a>
+
+        <a href={whatsappUrl} target="_blank" rel="noopener" class="option-card option-chat">
+          <span class="option-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <path d="M4 5h16v11H9.5L5 19.5V16H4V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <h3>Escríbenos por WhatsApp</h3>
+          <p>Te abrimos un chat con un mensaje listo: solo completa los datos y envíalo. Puedes adjuntar fotos.</p>
+          <span class="option-action">Abrir WhatsApp →</span>
+        </a>
+      </div>
+
+      <p class="hours-note">
+        Atención: lunes a viernes de 8:00 a.m. a 5:30 p.m. y sábados de 9:00 a.m. a 1:00 p.m.
+      </p>
+    </div>
+  </section>
+
+  <section class="steps-section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Paso a paso</p>
+        <h2>Qué hacer en caso de siniestro</h2>
+      </div>
+
+      <div class="steps-grid">
+        {steps.map((step, index) => (
+          <div class="step-card">
+            <p class="step-number">{String(index + 1).padStart(2, '0')}</p>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <div class="container info-grid">
+      <div>
+        <h2>Ten a la mano</h2>
+        <ul class="check-list">
+          {checklist.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h2>Recuerda</h2>
+        <ul class="check-list">
+          {reminders.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="disclaimer">
+        La información es orientativa. Los requisitos y plazos para reportar un siniestro dependen de tu póliza y de
+        la aseguradora.
+      </p>
+    </div>
+  </section>
+
+  <AdvisorCTA
+    title="¿Tienes dudas sobre tu póliza?"
+    subtitle="Un asesor te explica qué cubre tu seguro y cómo proceder, sin costo y sin compromiso."
+    ctaLabel="Hablar con un asesor"
+    ctaHref="/contacto"
+  />
+  <Footer />
+</Layout>
+
+<style>
+  .contact-options {
+    background: var(--white);
+    padding: 64px 0 56px;
+  }
+
+  .emergency-note {
+    background: rgba(232, 134, 46, 0.1);
+    border-left: 4px solid var(--orange-500);
+    border-radius: 12px;
+    padding: 18px 22px;
+    color: var(--navy-800);
+    font-size: 15.5px;
+    margin-bottom: 44px;
+  }
+
+  .contact-options h2 {
+    color: var(--navy-800);
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .option-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 32px 30px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .option-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .option-call {
+    background: var(--navy-700);
+    color: var(--white);
+    box-shadow: 0 16px 32px rgba(16, 26, 48, 0.18);
+  }
+
+  .option-chat {
+    background: var(--white);
+    color: var(--navy-800);
+    border: 2px solid var(--orange-500);
+    box-shadow: 0 16px 32px rgba(16, 26, 48, 0.08);
+  }
+
+  .option-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: rgba(232, 134, 46, 0.15);
+    color: var(--orange-500);
+  }
+
+  .option-card h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+  }
+
+  .option-card p {
+    font-size: 15px;
+    margin-bottom: 22px;
+    flex-grow: 1;
+  }
+
+  .option-call p {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .option-chat p {
+    color: var(--gray-600);
+  }
+
+  .option-action {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--orange-500);
+  }
+
+  .hours-note {
+    text-align: center;
+    color: var(--gray-600);
+    font-size: 14px;
+    margin-top: 28px;
+  }
+
+  .steps-section {
+    background: var(--gray-100);
+    padding: 80px 0;
+  }
+
+  .section-heading {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+
+  .section-heading .eyebrow {
+    color: var(--orange-500);
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .section-heading h2 {
+    color: var(--navy-800);
+    font-size: 32px;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .step-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 28px 24px;
+    box-shadow: 0 12px 28px rgba(16, 26, 48, 0.06);
+  }
+
+  .step-number {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 30px;
+    color: rgba(232, 134, 46, 0.45);
+    margin-bottom: 10px;
+  }
+
+  .step-card h3 {
+    color: var(--navy-800);
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .step-card p:last-child {
+    color: var(--gray-600);
+    font-size: 14.5px;
+  }
+
+  .info-section {
+    background: var(--white);
+    padding: 72px 0 64px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .info-section h2 {
+    color: var(--navy-800);
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  .check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .check-list li {
+    position: relative;
+    padding-left: 30px;
+    color: var(--ink);
+    font-size: 15.5px;
+  }
+
+  .check-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(232, 134, 46, 0.15)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='%23e8862e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 12px no-repeat;
+  }
+
+  .disclaimer {
+    margin-top: 40px;
+    font-size: 13px;
+    color: var(--gray-600);
+  }
+
+  @media (max-width: 1000px) {
+    .steps-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .options-grid,
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .info-grid {
+      gap: 40px;
+    }
+
+    .contact-options h2 {
+      font-size: 24px;
+    }
+
+    .section-heading h2 {
+      font-size: 26px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
