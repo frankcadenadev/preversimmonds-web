@@ -1,13 +1,15 @@
 ---
-const team = [
-  { name: 'Sebastián Simmonds', role: 'Gerencia General' },
-  { name: 'Yenny Rodríguez', role: 'Socia fundadora' },
-  { name: 'Alba Rodríguez', role: 'Seguros Generales y Empresariales' },
-  { name: 'Valeria Herrera', role: 'Gestora de Bienestar' },
-  { name: 'Fernanda Grisales', role: 'Especialista de Movilidad' },
-  { name: 'Ana García', role: 'Cumplimiento y Movilidad' },
-  { name: 'Erika Cuartas', role: 'Gestión Comercial' },
-  { name: 'Camilo Sáenz', role: 'Gestión Administrativa' },
+// Para agregar la foto de una persona, guarda la imagen en public/images/equipo/
+// y agrega  photo: 'nombre.jpg'  a esa persona. Sin foto, se muestran las iniciales.
+const team: { name: string; role: string; photo?: string; zoom?: number }[] = [
+  { name: 'Sebastián Simmonds', role: 'Gerencia General', photo: 'sebastian.jpg'},
+  { name: 'Yenny Rodríguez', role: 'Socia fundadora', photo: 'yenny.jpg'  },
+  { name: 'Alba Rodríguez', role: 'Seguros Generales y Empresariales', photo: 'jpg'  },
+  { name: 'Valeria Herrera', role: 'Gestora de Bienestar', photo: 'valeria.png'  },
+  { name: 'Fernanda Grisales', role: 'Especialista de Movilidad', photo: 'jpg'  },
+    { name: 'Ana García', role: 'Cumplimiento y Movilidad', photo: 'ana.png', zoom: 1.15 },
+  { name: 'Erika Cuartas', role: 'Gestión Comercial', photo: 'erika.jpg'  },
+  { name: 'Camilo Sáenz', role: 'Gestión Administrativa', photo: 'camilo.jpg'  },
 ];
 
 function getInitials(name: string) {
@@ -32,9 +34,19 @@ function getInitials(name: string) {
     <div class="team-grid">
       {team.map((member) => (
         <div class="team-card">
-          <div class="avatar" aria-hidden="true">
-            <!-- Placeholder con iniciales: reemplazar por foto real cuando esté disponible -->
-            <span>{getInitials(member.name)}</span>
+                    <div class="avatar">
+            <span class="initials" aria-hidden="true">{getInitials(member.name)}</span>
+            {member.photo && (
+              <img
+                src={`/images/equipo/${member.photo}`}
+                alt={`${member.name}, ${member.role}`}
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+                style={member.zoom ? `transform: scale(${member.zoom})` : undefined}
+              />
+            )}
           </div>
           <h3>{member.name}</h3>
           <p class="role">{member.role}</p>
@@ -85,9 +97,10 @@ function getInitials(name: string) {
   }
 
   .avatar {
-    width: 88px;
-    height: 88px;
+    width: 140px;
+    height: 140px;
     border-radius: 50%;
+    overflow: hidden;
     margin: 0 auto 18px;
     display: flex;
     align-items: center;
@@ -96,7 +109,26 @@ function getInitials(name: string) {
     color: var(--orange-500);
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 22px;
+    font-size: 32px;
+    position: relative;
+  }
+
+    .avatar .initials {
+    position: relative;
+  }
+
+  /* La foto va encima de las iniciales. Si el archivo no existe, la foto no se ve
+     (font-size: 0 oculta el texto alternativo) y quedan las iniciales. */
+  .avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    font-size: 0;
+    color: transparent;
   }
 
   .team-card h3 {

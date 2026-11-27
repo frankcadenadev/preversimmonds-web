@@ -9,7 +9,7 @@
     <p class="eyebrow">Tu tranquilidad, nuestra misión</p>
     <h1>Protege lo que más importa en tu vida</h1>
     <p class="lead">
-      En Prever Seguros te acompañamos con soluciones pensadas para ti, tu familia y tu empresa.
+      En Prever Simmonds te acompañamos con soluciones pensadas para ti, tu familia y tu empresa.
       Cobertura real, atención cercana.
     </p>
     <div class="hero-actions">
@@ -38,13 +38,19 @@
     (familia en casa) cuando la proporcionen. Por ahora se usa un degradado
     en los mismos tonos de marca para conservar la composición del diseño.
   */
-  .hero-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url('/images/family1.jpg');
-  background-size: cover;
-  background-position: center;
-}
+    .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/family1-1920.webp');
+    background-size: cover;
+    background-position: center;
+  }
+
+  @media (max-width: 768px) {
+    .hero-bg {
+      background-image: url('/images/family1-800.webp');
+    }
+  }
 
   .hero-overlay {
   position: absolute;
@@ -61,10 +67,10 @@
   }
 
   .eyebrow {
-    color: var #4aa3e8;
+    color: var(--orange-500);
     font-weight: 600;
-    font-size: 15px;
-    margin-bottom: 16px;
+    font-size: 19px;
+    margin-bottom: 5px;
   }
 
   .hero h1 {

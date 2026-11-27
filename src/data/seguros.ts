@@ -1,4 +1,4 @@
-// Catálogo único de seguros de Prever Seguros.
+// Catálogo único de seguros de Prever Simmonds.
 // Para agregar un seguro nuevo: añade un bloque en `insurances` y aparecerá solo en
 // el catálogo (/seguros), en su propia página (/seguros/<slug>) y en el formulario de cotización.
 //

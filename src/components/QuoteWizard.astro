@@ -101,6 +101,9 @@ const stepLabels = ["Seguro", "Tus datos", "Detalles", "Confirmación"];
         >
         <input
           type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          maxlength="16"
           id="wiz-phone"
           name="phone"
           placeholder="300 000 0000"
@@ -717,7 +720,7 @@ const stepLabels = ["Seguro", "Tus datos", "Detalles", "Confirmación"];
         `Prefiero que me contacten por: ${value('contact-preference')}`,
         ...(details ? [`Detalles: ${details}`] : []),
         '',
-        'Autorizo el tratamiento de mis datos personales según la política de Prever Seguros.',
+        'Autorizo el tratamiento de mis datos personales según la política de Prever Simmonds.',
       ]);
 
       window.open(url, '_blank', 'noopener');

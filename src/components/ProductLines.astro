@@ -1,4 +1,6 @@
 ---
+import { icons } from '../data/seguros';
+
 const products = [
   {
     title: 'Seguro de Vida',
@@ -6,6 +8,8 @@ const products = [
       'Protege el futuro de tu familia con una cobertura que les da tranquilidad cuando más lo necesitan.',
     href: '/seguros/vida-individual',
     icon: 'heart',
+    image: '/images/productos/Seguro-de-vida.jpg',
+    alt: 'Familia compartiendo al aire libre',
   },
   {
     title: 'Seguro de Salud',
@@ -13,29 +17,28 @@ const products = [
       'Accede a atención médica de calidad sin preocuparte por los costos. Tu salud, siempre cubierta.',
     href: '/seguros/salud',
     icon: 'shield',
+    image: '/images/productos/seguro-de-salud.png',
+    alt: 'Médico atendiendo a un paciente',
   },
   {
     title: 'Seguro de Vehículos',
     description:
       'Maneja con confianza. Cubrimos tu vehículo ante accidentes, robo y responsabilidad civil.',
-        href: '/seguros#vehiculos',
+    href: '/seguros#vehiculos',
     icon: 'car',
+    image: '/images/productos/seguro-autos.jpg',
+    alt: 'Vehículo en la carretera',
   },
   {
     title: 'Seguro Empresarial',
     description:
       'Protege tu negocio, tus activos y a tu equipo con planes diseñados para empresas de todo tamaño.',
     href: '/seguros#empresas',
-    icon: 'briefcase',
+    icon: 'building',
+    image: '/images/productos/seguros-empresarial.jpg',
+    alt: 'Equipo de trabajo en una oficina',
   },
 ];
-
-const icons: Record<string, string> = {
-  heart: '<path d="M12 21s-7-4.5-9.5-9C.5 8.5 2 5 5.5 5c2 0 3.5 1.2 4.5 2.5C11 6.2 12.5 5 14.5 5 18 5 19.5 8.5 21.5 12c-2.5 4.5-9.5 9-9.5 9z" fill="currentColor"/>',
-  shield: '<path d="M12 2l7 3v6c0 5-3.4 8.5-7 10-3.6-1.5-7-5-7-10V5l7-3z" fill="currentColor"/>',
-  car: '<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11m-14 0h14m-14 0a2 2 0 0 0-2 2v4h2m14-6a2 2 0 0 1 2 2v4h-2M7 17a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>',
-  briefcase: '<rect x="3" y="7" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.6" fill="none"/>',
-};
 ---
 
 <section class="products">
@@ -50,11 +53,18 @@ const icons: Record<string, string> = {
 
     <div class="products-grid">
       {products.map((product, index) => (
-          <article class="product-card reveal" style={`transition-delay: ${index * 120}ms`}>
+        <article class="product-card reveal" style={`transition-delay: ${index * 120}ms`}>
           <div class="product-image">
-            <!-- Placeholder: reemplazar por fotografía real cuando la proporcione la empresa -->
+            <img
+              src={product.image}
+              alt={product.alt}
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
             <span class="icon-badge" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" set:html={icons[product.icon]} />
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" set:html={icons[product.icon]} />
             </span>
           </div>
           <div class="product-body">
@@ -115,39 +125,52 @@ const icons: Record<string, string> = {
   }
 
   .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 
   .product-image {
     position: relative;
     aspect-ratio: 4 / 3;
     border-radius: 16px;
-    overflow: hidden;
-    /* Placeholder visual en tonos de marca; reemplazar por foto real */
     background: linear-gradient(135deg, var(--navy-700), var(--navy-900));
-    margin-bottom: 20px;
+    margin-bottom: 32px;
+  }
+
+  /* La foto va dentro de su propio contenedor recortado; el ícono sobresale por abajo */
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .product-card:hover .product-image img {
+    transform: scale(1.03);
   }
 
   .icon-badge {
     position: absolute;
-    left: 16px;
-    bottom: -16px;
-    width: 44px;
-    height: 44px;
+    left: 18px;
+    bottom: -24px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     background: var(--orange-500);
     color: var(--white);
+    border: 4px solid var(--white);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 14px rgba(16, 26, 48, 0.22);
   }
 
   .product-body h3 {
@@ -213,5 +236,3 @@ const icons: Record<string, string> = {
   // astro:page-load se dispara en la carga inicial y después de cada navegación
   document.addEventListener('astro:page-load', setupProductReveal);
 </script>
-
-

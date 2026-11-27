@@ -1,45 +1,36 @@
 ---
 const stats = [
-  { value: '30+', label: 'Años de experiencia' },
-  { value: '50.000+', label: 'Familias protegidas' },
-  { value: '98%', label: 'Clientes satisfechos' },
-  { value: '24/7', label: 'Atención disponible' },
+  { value: '1989', label: 'Año de fundación' },
+  { value: '37', label: 'Años de experiencia' },
+  { value: '13', label: 'Líneas de seguros' },
+  { value: '2', label: 'Oficinas en la región' },
 ];
 
 const features = [
   {
-    title: 'Cobertura nacional',
-    description: 'Presencia en todas las ciudades principales de Colombia con asesores locales.',
+    title: 'Presencia en la región',
+    description: 'Oficinas en La Dorada (Caldas) y Puerto Boyacá (Boyacá), con asesores que conocen tu zona.',
   },
   {
     title: 'Atención personalizada',
     description: 'Un asesor dedicado que entiende tu situación y te guía en cada decisión.',
   },
-  {
-    title: 'Respaldo sólido',
-    description: 'Respaldados por las aseguradoras más reconocidas del mercado colombiano.',
+    {
+    title: 'Asesoría con criterio',
+    description: 'Comparamos coberturas, exclusiones, deducibles, garantías, precio y respaldo de cada compañía.',
   },
 ];
 ---
 
 <section class="why-us">
   <div class="container">
-    <div class="stats-row">
-      {stats.map((stat) => (
-        <div class="stat">
-          <p class="stat-value">{stat.value}</p>
-          <p class="stat-label">{stat.label}</p>
-        </div>
-      ))}
-    </div>
-
-    <div class="why-grid">
+    <div class="why-top">
       <div class="why-content">
         <p class="eyebrow">Por qué elegirnos</p>
-        <h2>Más de 15 años protegiendo lo que importa</h2>
-        <p class="lead">
-          No somos solo una aseguradora. Somos el aliado que te acompaña antes, durante y después
-          de cualquier imprevisto.
+        <h2>37 años protegiendo lo que importa</h2>
+                <p class="lead">
+          Somos una agencia de seguros, representamos tus intereses, analizamos alternativas de
+          distintas aseguradoras y te ayudamos a elegir con criterios claros.
         </p>
         <a href="/nosotros" class="btn btn-secondary">
           Conocer nuestra historia
@@ -49,59 +40,39 @@ const features = [
         </a>
       </div>
 
-      <div class="feature-list">
-        {features.map((feature) => (
-          <div class="feature-card">
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-            <div>
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-            </div>
+      <dl class="stats-grid">
+        {stats.map((stat) => (
+          <div class="stat">
+            <dt class="stat-value">{stat.value}</dt>
+            <dd class="stat-label">{stat.label}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </div>
+
+    <ul class="features">
+      {features.map((feature) => (
+        <li class="feature">
+          <h3>{feature.title}</h3>
+          <p>{feature.description}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
   .why-us {
     background: var(--navy-700);
-    padding: 80px 0 96px;
+    padding: 96px 0;
   }
 
-  .stats-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    text-align: center;
-    padding-bottom: 64px;
-    margin-bottom: 64px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .stat-value {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 34px;
-    color: var(--orange-500);
-    margin-bottom: 6px;
-  }
-
-  .stat-label {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 14px;
-  }
-
-  .why-grid {
+  .why-top {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    align-items: start;
+    gap: 72px;
+    align-items: center;
+    padding-bottom: 72px;
   }
 
   .why-content .eyebrow {
@@ -113,62 +84,105 @@ const features = [
 
   .why-content h2 {
     color: var(--white);
-    font-size: 32px;
-    margin-bottom: 18px;
+    font-size: 42px;
+    line-height: 1.15;
+    margin-bottom: 20px;
   }
 
-  .why-content .lead {
+  .lead {
     color: rgba(255, 255, 255, 0.75);
-    font-size: 16px;
-    margin-bottom: 28px;
-  }
-
-  .feature-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .feature-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
-    padding: 22px 24px;
-  }
-
-  .feature-icon {
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(232, 134, 46, 0.18);
-    color: var(--orange-500);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .feature-card h3 {
-    color: var(--white);
     font-size: 17px;
-    margin-bottom: 6px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 460px;
   }
 
-  .feature-card p {
-    color: rgba(255, 255, 255, 0.65);
-    font-size: 14px;
+  /* Números grandes separados por líneas finas, sin tarjetas */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
   }
 
-  @media (max-width: 900px) {
-    .stats-row {
-      grid-template-columns: repeat(2, 1fr);
-      row-gap: 32px;
-    }
-    .why-grid {
+  .stat {
+    padding: 28px 0 28px 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .stat:nth-child(odd) {
+    padding-left: 0;
+    padding-right: 28px;
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: var(--orange-500);
+    margin: 0 0 10px;
+  }
+
+  .stat-label {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14.5px;
+    margin: 0;
+  }
+
+  .features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .feature {
+    padding-top: 22px;
+    border-top: 3px solid var(--orange-500);
+  }
+
+  .feature h3 {
+    color: var(--white);
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .feature p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 320px;
+  }
+
+  @media (max-width: 960px) {
+    .why-top {
       grid-template-columns: 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+    }
+
+    .features {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .why-us {
+      padding: 64px 0;
+    }
+
+    .why-content h2 {
+      font-size: 32px;
+    }
+
+    .stat-value {
+      font-size: 44px;
     }
   }
 </style>

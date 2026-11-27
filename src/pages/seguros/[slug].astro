@@ -16,11 +16,11 @@ const { insurance } = Astro.props;
 const category = categories.find((c) => c.id === insurance.category);
 const related = insurances.filter((i) => i.category === insurance.category && i.slug !== insurance.slug).slice(0, 3);
 
-const phone = '601 234 5678'; // TODO: confirmar número real de atención con Sebastián/Camilo
+const phone = '313 393 5626'; // TODO: confirmar número real de atención con Sebastián/Camilo
 ---
 
 <Layout
-  title={`${insurance.name} · Prever Seguros`}
+  title={`${insurance.name} · Prever Simmonds`}
   description={insurance.summary}
 >
   <Header />

@@ -21,7 +21,7 @@ import { categories, insurancesByCategory } from '../data/seguros';
     <div class="form-row">
       <div class="form-field">
         <label for="phone">Teléfono / WhatsApp</label>
-        <input type="tel" id="phone" name="phone" placeholder="300 000 0000" />
+                <input type="tel" id="phone" name="phone" placeholder="300 000 0000" inputmode="tel" autocomplete="tel" maxlength="16" />
       </div>
       <div class="form-field">
         <label for="insurance-type">Tipo de seguro <span class="required">*</span></label>
@@ -227,7 +227,7 @@ import { categories, insurancesByCategory } from '../data/seguros';
         ...(phone ? [`Teléfono: ${phone}`] : []),
         ...(message ? [`Detalles: ${message}`] : []),
         '',
-        'Autorizo el tratamiento de mis datos personales según la política de Prever Seguros.',
+        'Autorizo el tratamiento de mis datos personales según la política de Prever Simmonds.',
       ]);
 
       window.open(url, '_blank', 'noopener');

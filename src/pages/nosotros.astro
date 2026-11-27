@@ -9,22 +9,26 @@ import TeamSection from '../components/TeamSection.astro';
 import SimpleCTA from '../components/SimpleCTA.astro';
 ---
 
-<Layout title="Nosotros · Prever Seguros" description="Conoce la historia de Prever Seguros y por qué somos el aliado indicado para proteger lo que más importa.">
+<Layout title="Nosotros · Prever Simmonds" description="Conoce la historia de Prever Simmonds y por qué somos el aliado indicado para proteger lo que más importa.">
   <Header />
 
   <AboutHero
+    image="/images/nosotros-hero.jpg"
+    imageAlt="Oficina de Prever Seguros"
     eyebrow="Sobre nosotros"
-    title="Más de 15 años protegiendo lo que importa"
+    title="Más de 30 años protegiendo lo que importa"
     description="Nacimos con una convicción: que cada colombiano merece acceder a seguros claros, confiables y pensados para su realidad."
   />
 
   <SplitContent
     eyebrow="Nuestra historia"
+    image="/images/equipo.jpg"
+    imageAlt="Equipo de Prever Seguros"
     title="De una idea a miles de familias protegidas"
-    paragraphs={[
-      'Prever Seguros nació en 2009 en Bogotá, fundada por un grupo de asesores con más de una década de experiencia en el sector asegurador colombiano. Vimos de cerca cómo muchas familias quedaban desprotegidas por pólizas que no entendían o que no se ajustaban a su realidad económica.',
-      'Decidimos construir una empresa diferente: una donde el cliente siempre entienda qué está comprando, donde el asesor es un aliado de largo plazo y donde la atención no termina en la venta sino que empieza ahí.',
-      'Hoy acompañamos a más de 50.000 familias y empresas en todo el país, con presencia en las principales ciudades de Colombia y un equipo de asesores comprometidos con brindar claridad, respaldo y tranquilidad en cada etapa del camino.',
+        paragraphs={[
+      'Prever Simmonds es una correduría de seguros con sede en La Dorada, Caldas, y una segunda oficina en Puerto Boyacá, Boyacá. Nacimos para que las familias y las empresas de la región tengan a alguien de confianza que les explique sus seguros con claridad.',
+      'Somos una empresa donde el cliente siempre entiende qué está comprando, donde el asesor es un aliado de largo plazo y donde la atención no termina en la venta sino que empieza ahí.',
+      'Hoy un equipo de 6 asesores acompaña a personas y empresas en seguros de vida, salud, vehículos, empresas y más, comparando varias aseguradoras para encontrar la mejor opción en cada caso.',
     ]}
   />
 
@@ -32,7 +36,7 @@ import SimpleCTA from '../components/SimpleCTA.astro';
 <TeamSection />
 <SimpleCTA />
 
-<!-- Próximas secciones: equipo, etc. -->
+<!-- Próximas secciones equipo, etc. -->
 
   <Footer />
 </Layout>
