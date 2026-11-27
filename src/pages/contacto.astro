@@ -48,6 +48,10 @@ import Footer from '../components/Footer.astro';
     flex-direction: column;
     gap: 24px;
   }
+    /* Evita que el contenido (correo largo, lista de seguros) ensanche la columna en celulares */
+  .contact-grid > :global(*) {
+    min-width: 0;
+  }
 
   @media (max-width: 900px) {
     .contact-grid {

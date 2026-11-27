@@ -113,6 +113,9 @@ import { categories, insurancesByCategory } from '../data/seguros';
   .form-field input,
   .form-field select,
   .form-field textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     font-family: var(--font-body);
     font-size: 15px;
     padding: 12px 14px;
@@ -195,7 +198,7 @@ import { categories, insurancesByCategory } from '../data/seguros';
     }
     .form-row {
       grid-template-columns: 1fr;
-      gap: 0;
+      gap: 20px;
     }
   }
 </style>
